@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Management</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">🎓 EduManager</div>
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-link active" id="navDashboard">Dashboard</a>
+      <a href="#" class="nav-link" id="navStudents">Students</a>
+      <a href="#" class="nav-link" id="navAdd">Add Student</a>
+    </nav>
+  </aside>
+
+  <!-- ===== MAIN AREA ===== -->
+  <div class="main">
+
+    <!-- Header -->
+    <header class="header">
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+      <h1>Student Management</h1>
+    </header>
+
+    <main class="content">
+
+      <!-- Statistics -->
+      <section class="stats" id="dashboard">
+        <div class="card">
+          <p class="card-label">Total students</p>
+          <p class="card-number" id="statTotal">0</p>
+        </div>
+        <div class="card">
+          <p class="card-label">Male students</p>
+          <p class="card-number" id="statMale">0</p>
+        </div>
+        <div class="card">
+          <p class="card-label">Female students</p>
+          <p class="card-number" id="statFemale">0</p>
+        </div>
+      </section>
+
+      <!-- Add / Edit form -->
+      <section class="panel form-section hidden" id="formSection">
+        <h2 id="formTitle">Add a new student</h2>
+        <p class="form-error hidden" id="formError"></p>
+
+        <form id="studentForm" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="studentId">Student ID</label>
+              <input type="text" id="studentId" readonly>
+            </div>
+            <div class="form-group">
+              <label for="firstName">First name</label>
+              <input type="text" id="firstName" placeholder="e.g. Sara">
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last name</label>
+              <input type="text" id="lastName" placeholder="e.g. Ben Ali">
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" placeholder="name@example.com">
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone number</label>
+              <input type="text" id="phone" placeholder="e.g. +216 55 123 456">
+            </div>
+            <div class="form-group">
+              <label for="gender">Gender</label>
+              <select id="gender">
+                <option value="">Select gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="birthDate">Date of birth</label>
+              <input type="date" id="birthDate">
+            </div>
+            <div class="form-group">
+              <label for="level">Academic level</label>
+              <select id="level">
+                <option value="">Select level</option>
+                <option value="Licence 1">Licence 1</option>
+                <option value="Licence 2">Licence 2</option>
+                <option value="Licence 3">Licence 3</option>
+                <option value="Master 1">Master 1</option>
+                <option value="Master 2">Master 2</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="department">Department</label>
+              <select id="department">
+                <option value="">Select department</option>
+                <option value="Computer Science">Computer Science</option>
+                <option value="E-Business">E-Business</option>
+                <option value="Management">Management</option>
+                <option value="Accounting">Accounting</option>
+                <option value="Marketing">Marketing</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-buttons">
+            <button type="submit" class="btn btn-primary" id="saveBtn">Save student</button>
+            <button type="button" class="btn btn-light" id="cancelBtn">Cancel</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Student list -->
+      <section class="panel" id="studentsSection">
+        <div class="panel-top">
+          <h2>Student list</h2>
+          <button class="btn btn-primary" id="addBtn">+ Add student</button>
+        </div>
+
+        <!-- Search, filters, sorting -->
+        <div class="toolbar">
+          <input type="text" id="searchInput" placeholder="Search by name, ID or email...">
+
+          <select id="genderFilter">
+            <option value="">All genders</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+          </select>
+
+          <select id="levelFilter">
+            <option value="">All levels</option>
+            <option value="Licence 1">Licence 1</option>
+            <option value="Licence 2">Licence 2</option>
+            <option value="Licence 3">Licence 3</option>
+            <option value="Master 1">Master 1</option>
+            <option value="Master 2">Master 2</option>
+          </select>
+
+          <select id="sortSelect">
+            <option value="name-asc">Name (A to Z)</option>
+            <option value="name-desc">Name (Z to A)</option>
+            <option value="id-asc">ID (lowest first)</option>
+            <option value="id-desc">ID (highest first)</option>
+          </select>
+
+          <button class="btn btn-light" id="clearBtn">Clear filters</button>
+        </div>
+
+        <p class="result-count" id="resultCount"></p>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Full name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Gender</th>
+                <th>Level</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="studentTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Message shown after an action -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
